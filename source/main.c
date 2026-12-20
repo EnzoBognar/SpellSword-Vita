@@ -36,7 +36,7 @@ static char aj_log_buffer[262144];
 static int ak4_cpu_before, ak4_cpu_changed;
 static int ck_logs=0;
 static void ck_load_logs(void){ck_logs=0;}
-static void ck_toggle_logs(void){ck_logs=!ck_logs;if(logfile){if(ck_logs)fputs("\nSpellSword Build dev01l7 port 0.9.0 - logging resumed\n",logfile);fflush(logfile);}}
+static void ck_toggle_logs(void){ck_logs=!ck_logs;if(logfile){if(ck_logs)fputs("\nSpellSword Release 1.0.0 - logging resumed\n",logfile);fflush(logfile);}}
 static uint32_t *fb;
 static so_module mod;
 /* AK6: immutable after first title; zero disables assembly fast path. */
@@ -3421,7 +3421,7 @@ static int original_run(void){
  if(!fps_calls)return 0;
  run_trace_remove();
  if(!au_init()) {music_shutdown();return 0;}
- report("BX SELECT returns to title in pause; START+SELECT diagnostic exit");
+ report("BX SELECT returns to title in pause");
  uint64_t ak_sum=0,ak_max=0;unsigned ak_n=0,ak_slow=0; uint64_t ak2_sum_points=0,ak2_sum_batches=0;
  ak12_thread=sceKernelGetThreadId();
  ak152_enabled=ak121_flag(ROOT "asset-path-cache.cfg",1) && !aj_diagnostic;
@@ -3449,7 +3449,6 @@ static int original_run(void){
  objc_probe_frame=(int)i;
  ak121_mark("input_begin");
  SceCtrlData pad={0};if(sceCtrlPeekBufferPositive(0,&pad,1)>0){
- if((pad.buttons&(SCE_CTRL_START|SCE_CTRL_SELECT))==(SCE_CTRL_START|SCE_CTRL_SELECT)){aa_touch_end_all();aw_update(0);au_release();report("RUN render stopped by user frame=%u",i);music_shutdown();if(ak121_progress){fclose(ak121_progress);ak121_progress=NULL;}return 1;}
  unsigned start_edge=(pad.buttons&~au_previous)&SCE_CTRL_START;
  au_poll(&pad,i);
  if(start_edge && !aa_touch_mode && !cheat_open && !cheat_ime){au_release();bt_probe=0;bp_start(i);}
@@ -3522,9 +3521,9 @@ int main(void){
  aj_start=sceKernelGetProcessTimeWide();
  SceCtrlData bootpad={0};
  if(sceCtrlPeekBufferPositive(0,&bootpad,1)>0)aj_diagnostic=!!(bootpad.buttons&SCE_CTRL_LTRIGGER);
- ck_load_logs(); cheat_load(); logfile=fopen(ROOT "build-al7.log","a");
+ ck_load_logs(); cheat_load(); logfile=fopen(ROOT "build-1.0.0.log","a");
  if(logfile && !aj_diagnostic)setvbuf(logfile,aj_log_buffer,_IOFBF,sizeof aj_log_buffer);
- report("SpellSword Build dev01l7 port 0.9.0 diagnostic=%d",aj_diagnostic);
+ report("SpellSword Release 1.0.0 diagnostic=%d",aj_diagnostic);
  ak4_cpu_before=scePowerGetArmClockFrequency();
  int clock_rc=0;
  if(!aj_diagnostic && ak4_cpu_before>0 && ak4_cpu_before<444){clock_rc=scePowerSetArmClockFrequency(444);ak4_cpu_changed=clock_rc>=0;}

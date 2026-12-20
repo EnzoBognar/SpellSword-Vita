@@ -25,3 +25,14 @@ cmake --build build -j2
 } > build/runtime-symbols.txt 2>&1
 
 arm-vita-eabi-nm -an build/spellsword_elf | grep -E "(_Unwind_|__gnu_Unwind_Find_exidx|__exidx_start|__exidx_end)" > build/unwind-linked.txt || true
+
+# Verify the actual VPK contains every LiveArea resource.
+python3 - <<'PY'
+from zipfile import ZipFile
+from pathlib import Path
+with ZipFile('build/Spell-Sword-1.0.0.vpk') as z:
+    for name in ('sce_sys/icon0.png', 'sce_sys/livearea/contents/bg0.png', 'sce_sys/livearea/contents/startup.png', 'sce_sys/livearea/contents/template.xml'):
+        assert z.namelist().count(name) == 1, 'Missing or duplicate VPK entry: ' + name
+        assert z.read(name) == Path(name).read_bytes(), 'VPK resource mismatch: ' + name
+        print('VPK verified:', name)
+PY

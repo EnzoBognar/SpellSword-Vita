@@ -1,278 +1,61 @@
 # Spell Sword — PS Vita
+[Português brasileiro](README.pt-BR.md)
 
-[English](README.md) | [Português Brasileiro](README.pt-BR.md)
-
-An unofficial native PS Vita port of Spell Sword (2012).
-
-**Ported by Boggy**
-
-## Project Status
-
-- Current version: 0.9.0
-- Status: Pre-release development
-- Version 1.0.0: Pending final artwork and stability testing
-
-## About
-
-Spell Sword is a pixel-art action-platforming game featuring
-magical cards, equipment upgrades, missions and endless
-survival arenas.
-
-This project brings the original Android game to the
-PlayStation Vita with adapted controls, interface, audio
-and performance optimizations.
-
-## Features
-
-- Native PS Vita physical controls
-- Touchscreen support for menu navigation
-- Custom pixel-art PlayStation button icons
-- Optimized gameplay and loading times
-- Optimized audio playback
-- Missions and Endless modes
-- Equipment shop
-- Persistent save data
-- Optional cheats
-- Save data reset functionality
-- Optional diagnostic logging, disabled by default
+Unofficial PS Vita port of Spell Sword by Boggy. Version 1.0.0 has passed clean-install and console smoke testing.
 
 ## Requirements
+Homebrew-enabled PS Vita, VitaShell, a legally obtained original Spell Sword 1.0.5 armeabi APK, Python 3.8+ and FFmpeg on PATH.
 
-- Homebrew-enabled PlayStation Vita
-- VitaShell
-- Compatible Spell Sword Android APK v1.0.5 (armeabi)
-- Python 3.8 or newer
-- FFmpeg
+## Installation
+1. Download the VPK and SpellSword-Data-Tools.zip from the [v1.0.0 release](https://github.com/EnzoBognar/SpellSword-Vita/releases/tag/v1.0.0).
+2. Extract the tool and place your APK in the same directory. Alternatively use the repository's `tools/` directory.
+3. Install Python and FFmpeg (Windows: `winget install Python.Python.3.12` and `winget install Gyan.FFmpeg`; Ubuntu/Debian: `sudo apt install python3 ffmpeg`; macOS: `brew install python ffmpeg`). Open a terminal in that directory.
+4. Run the following command (on Windows replace `python3` with `py -3`).
 
-Original game files are not included.
-You must provide your own legally obtained copy of the game.
-
-## Preparing Game Data
-
-Download or clone this repository and place your APK
-inside the tools directory.
-
-### Windows
-
-Open PowerShell and install the required dependencies:
-
-```powershell
-winget install -e --id Python.Python.3.12
-winget install -e --id Gyan.FFmpeg
-```
-
-Restart PowerShell and verify the installation:
-
-```powershell
-py -3 --version
-ffmpeg -version
-```
-
-From the repository directory, run:
-
-```powershell
-cd tools
-py -3 prepare_spellsword.py "Spell_Sword_v1.0.5_armeabi.apk"
-```
-
-### Linux
-
-Ubuntu and Debian:
-
-```bash
-sudo apt update
-sudo apt install python3 ffmpeg
-```
-
-Fedora:
-
-```bash
-sudo dnf install python3 ffmpeg
-```
-
-Arch Linux:
-
-```bash
-sudo pacman -S python ffmpeg
-```
-
-From the repository directory, run:
-
-```bash
-cd tools
+```sh
 python3 prepare_spellsword.py "Spell_Sword_v1.0.5_armeabi.apk"
 ```
+5. Copy the generated `spellsword` directory to `ux0:data/` and install the VPK with VitaShell. Back up existing saves before updating; do not overwrite them.
 
-### macOS
+The tool prepares 199 game files, approximately 130 MiB. Windows and macOS have not been validated in the release environment.
 
-Using Homebrew:
+## Controls and features
+D-pad and left stick for navigation, Cross to confirm, Circle to go back, L/R for tabs, touch on supported screens. Missions, Endless, shop, audio, saves and cheats. Create Logs defaults to off at every launch. Reset Data in Cheats deletes the save after confirmation. Button remapping is not supported.
 
-```bash
-brew install python ffmpeg
+## License and credits
+Original port code and preparation tool are MIT licensed; third-party components retain their licenses. Artwork distribution is authorized according to the maintainer. The original APK, library and extracted game data are not distributed. Not affiliated with Sony or the original game creators.
+
+## APK SHA-256
+`d1b5e856d759022a434b6aea4af4b8828e2bea0cd32eabf2694b258531ce5fa0`
+
+## Data layout
 ```
-
-From the repository directory, run:
-
-```bash
-cd tools
-python3 prepare_spellsword.py "Spell_Sword_v1.0.5_armeabi.apk"
-```
-
-The APK filename may be different.
-Adjust the command accordingly.
-
-The preparation tool automatically validates the APK,
-extracts the ARM library and original game resources,
-and converts the required audio files.
-
-## Installation on PS Vita
-
-Once a compatible VPK is available:
-
-1. Prepare the game data using the instructions above.
-2. Transfer the generated spellsword directory to ux0:data/.
-3. Transfer the VPK to your PS Vita.
-4. Install the VPK using VitaShell.
-5. Launch Spell Sword from the LiveArea.
-
-The final directory structure must be:
-
-```text
 ux0:data/spellsword/
-├── game.apk
-├── libspellsword.so
-├── original-assets/
-├── audio-pcm/
-├── files/
-└── external/
+  game.apk
+  libspellsword.so
+  original-assets/
+  audio-pcm/
+  files/
+  external/
 ```
 
-The preparation process generates 199 game files.
-Approximately 130 MiB of storage is required for game data.
+[BUILD](BUILD.md) · [RELINK](RELINK.md) · [CREDITS](CREDITS.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [License](LICENSE) · [Changelog](CHANGELOG.md)
 
-Do not overwrite an existing installation without
-backing up your save data.
+## Original game compatibility
 
-## Supported APK
+| Property | Expected value |
+|---|---|
+| Android version | Spell Sword 1.0.5 |
+| Architecture | armeabi |
+| APK size | 18,778,121 bytes |
+| libspellsword.so SHA-256 | `a0ab92a9a27a6d5e8d39fcbaa03e0b87e23a9fea61d8ffa17ce863358707416c` |
 
-Version: 1.0.5
-Architecture: armeabi
-APK size: 18,778,121 bytes
+## Download integrity
 
-APK SHA-256:
+On Linux, download the release files and SHA256SUMS.txt
+into the same directory and run:
 
-```text
-d1b5e856d759022a434b6aea4af4b8828e2bea0cd32eabf2694b258531ce5fa0
-```
+    sha256sum -c SHA256SUMS.txt
 
-ARM library SHA-256:
-
-```text
-a0ab92a9a27a6d5e8d39fcbaa03e0b87e23a9fea61d8ffa17ce863358707416c
-```
-
-Other APK versions and modified APKs are not supported.
-
-## Menu Controls
-
-| Button | Action |
-|--------|--------|
-| D-Pad | Navigate and select |
-| Cross | Confirm |
-| Circle | Cancel / Back |
-| L / R | Switch tabs where applicable |
-| Left Analog Stick | Navigation or scrolling |
-
-Touchscreen navigation is also supported in applicable menus.
-
-## Save Data
-
-Game progress is stored locally on the PS Vita.
-
-The Reset Data option is available in the Cheats menu.
-This action requires confirmation and closes the game
-after successful save deletion.
-
-Back up your save before using this option.
-
-## Diagnostic Logging
-
-Diagnostic logging is disabled by default.
-
-To enable logging, open Options and activate Create Logs.
-
-Logging is automatically disabled when the game
-is restarted.
-
-## Building from Source
-
-The project uses VitaSDK, CMake, vitaGL and additional
-PS Vita homebrew libraries.
-
-The current development build requires a specific
-dependency configuration.
-
-Complete reproducible build instructions will be
-provided before the 1.0.0 release.
-
-## Troubleshooting
-
-### Unsupported APK
-
-Make sure your APK matches the supported version,
-architecture and SHA-256 checksum.
-
-### Missing Game Files
-
-Check that all generated files are located inside
-ux0:data/spellsword/.
-
-### Audio Problems
-
-Make sure the audio-pcm directory was generated
-successfully using FFmpeg.
-
-### Performance Problems
-
-Disable Create Logs in the Options menu.
-
-### Reporting Issues
-
-Include your port version, PS Vita model, firmware,
-steps to reproduce the issue and relevant logs.
-
-Do not upload your APK, proprietary game assets
-or personal save data.
-
-## Credits
-
-- Boggy — PS Vita port and adaptation
-- FireFruitForge — Original game development
-- Everplay — Original game publishing
-- VitaSDK contributors
-- vitaGL contributors
-- PS Vita homebrew community
-
-Additional dependency credits and license notices
-will be documented before the public release.
-
-## Disclaimer
-
-This is an unofficial fan-made port.
-
-This project is not affiliated with Sony Interactive
-Entertainment or the original game developers.
-
-All original game assets, trademarks and intellectual
-property belong to their respective owners.
-
-No original APK, proprietary game library or original
-game resources are distributed with this repository.
-
-## License
-
-Third-party source files retain their original licenses.
-
-The licensing of the complete port will be finalized
-following a dependency and source-code license review.
-
+The vitaGL source and Relink packages are intended for
+developers and are not required to play the game.

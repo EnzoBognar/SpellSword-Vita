@@ -1,156 +1,62 @@
 # Spell Sword — PS Vita
+[English](README.md)
 
-Port não oficial do jogo Spell Sword (2012).
-
-**Portado por Boggy**
-
-[English documentation](README.md)
-
-## Sobre
-
-Spell Sword é um jogo de ação e plataforma com gráficos
-em pixel art, cartas mágicas, equipamentos, missões
-e arenas de sobrevivência.
-
-Este projeto adapta a versão Android original ao PS Vita,
-com controles físicos, interface personalizada e
-otimizações de desempenho e áudio.
-
-## Estado do projeto
-
-- Versão atual: 0.9.0
-- Estado: Desenvolvimento final
-- Versão 1.0.0: Aguardando artes e testes finais
+Port não oficial de Spell Sword para PS Vita, desenvolvido por Boggy. Versão 1.0.0, com testes de instalação limpa e funcionamento no console concluídos.
 
 ## Requisitos
-
-- PS Vita habilitado para homebrew
-- VitaShell
-- APK original compatível, versão 1.0.5 (armeabi)
-- Python 3.8 ou superior
-- FFmpeg
-
-Nenhum arquivo proprietário do jogo é distribuído.
-
-## Preparação dos dados
-
-Coloque sua cópia do APK na pasta tools.
-
-### Windows
-
-```powershell
-winget install -e --id Python.Python.3.12
-winget install -e --id Gyan.FFmpeg
-```
-
-Reabra o PowerShell e execute:
-
-```powershell
-cd tools
-py -3 prepare_spellsword.py "Spell_Sword_v1.0.5_armeabi.apk"
-```
-
-### Linux
-
-Ubuntu e Debian:
-
-```bash
-sudo apt update
-sudo apt install python3 ffmpeg
-```
-
-Fedora:
-
-```bash
-sudo dnf install python3 ffmpeg
-```
-
-Arch Linux:
-
-```bash
-sudo pacman -S python ffmpeg
-```
-
-Execute:
-
-```bash
-cd tools
-python3 prepare_spellsword.py "Spell_Sword_v1.0.5_armeabi.apk"
-```
-
-### macOS
-
-```bash
-brew install python ffmpeg
-cd tools
-python3 prepare_spellsword.py "Spell_Sword_v1.0.5_armeabi.apk"
-```
+PS Vita habilitado para homebrew, VitaShell, APK original Spell Sword 1.0.5 armeabi obtido legalmente, Python 3.8+ e FFmpeg no PATH.
 
 ## Instalação
+1. Baixe o VPK e SpellSword-Data-Tools.zip na [release v1.0.0](https://github.com/EnzoBognar/SpellSword-Vita/releases/tag/v1.0.0).
+2. Extraia a ferramenta e coloque seu APK na mesma pasta. Alternativamente use a pasta `tools/` do repositório.
+3. Instale Python e FFmpeg (Windows: `winget install Python.Python.3.12` e `winget install Gyan.FFmpeg`; Ubuntu/Debian: `sudo apt install python3 ffmpeg`; macOS: `brew install python ffmpeg`). Abra um terminal nessa pasta.
+4. Execute o comando abaixo (no Windows substitua `python3` por `py -3`).
 
-Quando o VPK estiver disponível:
+```sh
+python3 prepare_spellsword.py "Spell_Sword_v1.0.5_armeabi.apk"
+```
+5. Copie a pasta `spellsword` gerada para `ux0:data/` e instale o VPK pelo VitaShell. Não sobrescreva saves existentes; faça backup antes de atualizar.
 
-1. Prepare os dados utilizando o script.
-2. Copie a pasta spellsword para ux0:data/.
-3. Instale o VPK utilizando o VitaShell.
-4. Inicie o jogo pelo LiveArea.
+A ferramenta gera 199 arquivos de jogo, aproximadamente 130 MiB. Windows e macOS não foram validados no ambiente de lançamento.
 
-Estrutura esperada:
+## Controles e recursos
+D-pad e analógico esquerdo para navegação, X para confirmar, O para voltar, L/R para abas, toque nas telas compatíveis. Missões, Endless, loja, áudio, saves e cheats. Create Logs inicia desativado a cada execução. Reset Data no menu Cheats apaga o save após confirmação. Não há configuração de remapeamento de botões.
 
-```text
+## Licença e créditos
+Código original do port e ferramenta sob MIT; componentes de terceiros mantêm suas licenças. Artes distribuídas com autorização declarada pelo responsável. APK, biblioteca original e dados extraídos não são distribuídos. Projeto não afiliado à Sony ou aos criadores do jogo.
+
+## APK SHA-256
+`d1b5e856d759022a434b6aea4af4b8828e2bea0cd32eabf2694b258531ce5fa0`
+
+## Data layout
+```
 ux0:data/spellsword/
-├── game.apk
-├── libspellsword.so
-├── original-assets/
-├── audio-pcm/
-├── files/
-└── external/
+  game.apk
+  libspellsword.so
+  original-assets/
+  audio-pcm/
+  files/
+  external/
 ```
 
-São necessários aproximadamente 130 MiB de armazenamento
-para os dados do jogo.
+[BUILD](BUILD.md) · [RELINK](RELINK.md) · [CREDITS](CREDITS.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [License](LICENSE) · [Changelog](CHANGELOG.md)
 
-## Controles dos menus
+## Compatibilidade com o jogo original
 
-| Botão | Função |
-|-------|--------|
-| Direcional | Navegação e seleção |
-| X | Confirmar |
-| O | Cancelar ou retornar |
-| L / R | Alternar abas quando aplicável |
-| Analógico esquerdo | Navegação ou rolagem |
+| Propriedade | Valor esperado |
+|---|---|
+| Versão Android | Spell Sword 1.0.5 |
+| Arquitetura | armeabi |
+| Tamanho do APK | 18.778.121 bytes |
+| SHA-256 da libspellsword.so | `a0ab92a9a27a6d5e8d39fcbaa03e0b87e23a9fea61d8ffa17ce863358707416c` |
 
-## Logs
+## Integridade dos downloads
 
-A criação de logs é desabilitada a cada inicialização.
-Para habilitar, acesse Options e ative Create Logs.
+No Linux, baixe os arquivos da release e o SHA256SUMS.txt
+na mesma pasta e execute:
 
-## Reset Data
+    sha256sum -c SHA256SUMS.txt
 
-Disponível no menu Cheats.
-
-Esta função exige confirmação, apaga o progresso salvo
-e encerra o jogo após a conclusão.
-
-Faça backup do save antes de utilizar essa função.
-
-## Créditos
-
-- Boggy — Port e adaptação para PS Vita
-- FireFruitForge — Desenvolvimento original
-- Everplay — Publicação original
-- Colaboradores do VitaSDK e vitaGL
-- Comunidade homebrew do PS Vita
-
-## Aviso legal
-
-Este é um projeto não oficial, sem afiliação com a Sony
-ou os desenvolvedores originais.
-
-Todos os direitos sobre o jogo original pertencem
-aos respectivos proprietários.
-
-O usuário deve fornecer sua própria cópia do jogo.
-
-Consulte o README em inglês para os checksums,
-informações adicionais e solução de problemas.
+Os pacotes de código-fonte do vitaGL e de revinculação
+são destinados aos desenvolvedores e não são necessários
+para jogar.

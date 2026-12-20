@@ -241,7 +241,7 @@ static void au_poll(const SceCtrlData *p,unsigned frame){
  if((desired&3)==3)desired&=~3u;
  if(now&SCE_CTRL_CROSS)desired|=4;
  if(now&SCE_CTRL_SQUARE)desired|=8;
- if(pressed&SCE_CTRL_CIRCLE){report("BO circle frame=%u enabled=%d ready=%d",frame,bk_enabled,bk_ready);if(!bk_enabled)bk_request=1;}
+ if(!bk_enabled && (pressed&(SCE_CTRL_CROSS|SCE_CTRL_CIRCLE))){report("BO advance pad frame=%u pressed=%08x ready=%d",frame,pressed,bk_ready);bk_request=1;}
  if(!bk_enabled || bp_paused){desired=0;bk_neutral=1;}
  else if(bk_neutral){if(!desired)bk_neutral=0;desired=0;}
  if(bh_desired!=desired)report("BN desired frame=%u mask=%u",frame,desired);
@@ -432,7 +432,7 @@ static void ag5_draw(void){
  if(!aa_touch_mode){al_icon(0,280,430);al_icon(1,550,430);ag5_text(312,435,"GET");ag5_text(582,435,"BACK");al_icon(4,300,486);{static const unsigned char minus[]={0,0,0,31,0,0,0};aa_text(340,490,minus,1);}ag5_text(352,490,"100");al_icon(5,490,486);ag5_text(530,490,"+100");}else{ag5_text(300,435,"GET");ag5_text(582,435,"BACK");}
 }
 static void au_draw(void){
- static const unsigned char version[]={14,17,19,21,25,17,14,0,0,0,0,0,12,12,14,17,17,15,1,1,14,0,0,0,0,0,12,12,14,17,19,21,25,17,14};
+ static const unsigned char version[]={4,12,4,4,4,4,14,0,0,0,0,0,12,12,14,17,19,21,25,17,14,0,0,0,0,0,12,12,14,17,19,21,25,17,14};
  if(!aa_intro_done && !aa_touch_mode){al_icon(0,930,7);return;}
  if(!ai_open&&!af_open&&!ae_live(objc_probe_frame)&&!ck_screen&&!aw_game&&!bp_paused&&!cf_current(objc_probe_frame) && (ca_live(0,objc_probe_frame)||ca_live(1,objc_probe_frame))){al_icon(8,12,517);aa_text(888,522,version,5);}
 
@@ -503,7 +503,19 @@ static void au_draw(void){
  if(bp_paused && !( !aw_game && (ca_live(0,objc_probe_frame)||ca_live(1,objc_probe_frame)))){
  by_pause_draw();
  return;}
- if(aw_game)return;
+ if(aw_game){
+  /* Only advertise advance while the original nextMessage button is live. */
+  if(!bk_enabled && !bf_result && bo_map==bk_map && bo_button && objc_probe_frame-bo_seen<=1){
+   int q[4];
+   if(ak14_rect(bo_button,bo_seen,q)){
+    int x=q[0]+q[2]/2-26,y=q[1]+q[3]+5;
+    if(y+24>544)y=q[1]-29;
+    if(x<0)x=0;if(x>908)x=908;
+    al_icon(0,x,y);al_icon(1,x+28,y);
+   }
+  }
+  return;
+ }
  if(!aw_game && cf_current(objc_probe_frame)==cf_layer && cf_layer>=1 && !cf_pointer){cf_draw();return;}
  {
  if((int)objc_probe_frame-cc_menu_seen<=2){
