@@ -3,21 +3,12 @@
 
 Port não oficial de Spell Sword para PS Vita, desenvolvido por Boggy. Versão 1.0.0, com testes de instalação limpa e funcionamento no console concluídos.
 
-## Instalação rápida (recomendada)
+## Requisitos
+Os arquivos originais do jogo não são incluídos ou distribuídos. Cada usuário deve fornecer seu próprio APK Spell Sword 1.0.5 armeabi obtido legalmente.
 
-1. Baixe `Spell-Sword-1.0.0.vpk` e `spellsword.zip` na [release atual](https://github.com/EnzoBognar/SpellSword-Vita/releases/tag/v1.0.0).
-2. Extraia o ZIP e copie a pasta `spellsword` para `ux0:data/`.
-3. Instale o VPK pelo VitaShell.
-4. Inicie o Spell Sword pelo LiveArea.
-
-Spell Sword não está mais disponível comercialmente, segundo o responsável pelo port. Python, FFmpeg e um APK separado não são necessários neste método.
-
-Faça backup dos saves existentes antes de atualizar.
-
-## Requisitos para preparação manual dos dados
 PS Vita habilitado para homebrew, VitaShell, APK original Spell Sword 1.0.5 armeabi obtido legalmente, Python 3.8+ e FFmpeg no PATH.
 
-## Instalação alternativa (preparação manual)
+## Instalação
 1. Baixe o VPK e SpellSword-Data-Tools.zip na [release v1.0.0](https://github.com/EnzoBognar/SpellSword-Vita/releases/tag/v1.0.0).
 2. Extraia a ferramenta e coloque seu APK na mesma pasta. Alternativamente use a pasta `tools/` do repositório.
 3. Instale Python e FFmpeg (Windows: `winget install Python.Python.3.12` e `winget install Gyan.FFmpeg`; Ubuntu/Debian: `sudo apt install python3 ffmpeg`; macOS: `brew install python ffmpeg`). Abra um terminal nessa pasta.
