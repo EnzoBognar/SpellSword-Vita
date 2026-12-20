@@ -23,7 +23,7 @@ A ferramenta gera 199 arquivos de jogo, aproximadamente 130 MiB. Windows e macOS
 D-pad e analógico esquerdo para navegação, X para confirmar, O para voltar, L/R para abas, toque nas telas compatíveis. Missões, Endless, loja, áudio, saves e cheats. Create Logs inicia desativado a cada execução. Reset Data no menu Cheats apaga o save após confirmação. Não há configuração de remapeamento de botões.
 
 ## Licença e créditos
-Código original do port e ferramenta sob MIT; componentes de terceiros mantêm suas licenças. Artes distribuídas com autorização declarada pelo responsável. APK, biblioteca original e dados extraídos não são distribuídos. Projeto não afiliado à Sony ou aos criadores do jogo.
+O port é licenciado sob GPL-3.0-only. A ferramenta independente de preparação permanece sob MIT; componentes de terceiros mantêm suas licenças. Artes distribuídas com autorização declarada pelo responsável. APK, biblioteca original e dados extraídos não são distribuídos. Projeto não afiliado à Sony ou aos criadores do jogo.
 
 ## APK SHA-256
 `d1b5e856d759022a434b6aea4af4b8828e2bea0cd32eabf2694b258531ce5fa0`

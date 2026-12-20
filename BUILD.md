@@ -18,3 +18,23 @@ export PATH="$VITASDK/bin:$PATH"
 bash build.sh
 ```
 Output: `build/Spell-Sword-1.0.0.vpk`. vitaGL is built with `SOFTFP_ABI=0 NO_SPLASHSCREEN=1`. Title ID SPELL0110, APP_VER 01.00. See RELINK.md for the separately verified link step.
+
+## Official v1.0.0 build environment
+
+| Component | Version |
+|---|---|
+| VitaSDK | 2026.08 |
+| vitasdk-core | 2026.08.1-1 |
+| ARM GCC | 15.2.0 |
+| VDPM | 0.1.3-1 |
+| SDK sequence | 20261215125 |
+| vitaShaRK | 1.7-1 |
+| SceShaccCgExt | 1.0.1-2 |
+| libmathneon | 0.0.0.r11.g0faab81-1 |
+| taihen | 0.11-1 |
+| kubridge | 0.0.0.r19.g417ddde-1 |
+| zlib | 1.4-1 |
+
+The official build uses vitaGL commit
+9c23758ff17893db63887f95e9a4d9350c986d88,
+not the globally installed VitaSDK version.

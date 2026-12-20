@@ -23,7 +23,7 @@ The tool prepares 199 game files, approximately 130 MiB. Windows and macOS have 
 D-pad and left stick for navigation, Cross to confirm, Circle to go back, L/R for tabs, touch on supported screens. Missions, Endless, shop, audio, saves and cheats. Create Logs defaults to off at every launch. Reset Data in Cheats deletes the save after confirmation. Button remapping is not supported.
 
 ## License and credits
-Original port code and preparation tool are MIT licensed; third-party components retain their licenses. Artwork distribution is authorized according to the maintainer. The original APK, library and extracted game data are not distributed. Not affiliated with Sony or the original game creators.
+The port is licensed under GPL-3.0-only. The independent data preparation tool remains MIT licensed; third-party components retain their licenses. Artwork distribution is authorized according to the maintainer. The original APK, library and extracted game data are not distributed. Not affiliated with Sony or the original game creators.
 
 ## APK SHA-256
 `d1b5e856d759022a434b6aea4af4b8828e2bea0cd32eabf2694b258531ce5fa0`
