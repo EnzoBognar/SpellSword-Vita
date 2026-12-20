@@ -24,4 +24,4 @@ External kubridge dependency:
 https://github.com/bythos14/kubridge
 
 The original game APK, shared library and extracted
-game data are not included in this distribution.
+game data are not covered by the port's open-source license and retain their respective copyrights.
