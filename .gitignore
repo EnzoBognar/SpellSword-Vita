@@ -1,0 +1,54 @@
+# Original game data
+*.apk
+*.so
+*.so.*
+*.obb
+*.dex
+original-assets/
+audio-pcm/
+spellsword/
+files/
+external/
+*.plist
+*.pac
+*.mp3
+*.pcm
+*.wav
+
+# User data and diagnostics
+*.cfg
+*.log
+*.sav
+*.bak
+*.tmp
+*.zip
+
+# Build output
+build/
+build-*/
+*.vpk
+*.elf
+*.self
+*.o
+*.a
+*.su
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Credentials
+.env
+*.pem
+*.key

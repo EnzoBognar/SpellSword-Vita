@@ -1,0 +1,107 @@
+
+.syntax unified
+.arm
+.fpu neon
+.text
+.align 2
+.global ss_div_probe
+.type ss_div_probe,%function
+ss_div_probe:
+ push {r4-r11,lr}
+ sub sp,sp,#20
+ vpush {d8-d15}
+ str r0,[sp,#64]
+ str r1,[sp,#68]
+ str r2,[sp,#72]
+ mov r3,sp
+ str r3,[sp,#76]
+ mov r4,#44
+ mov r5,#55
+ mov r6,#66
+ mov r7,#77
+ mov r8,#88
+ mov r9,#99
+ mov r10,#110
+ mov r11,#121
+ vmov d8,r4,r5
+ vmov d9,r6,r7
+ vmov d10,r8,r9
+ vmov d11,r10,r11
+ vmov d12,r4,r6
+ vmov d13,r5,r7
+ vmov d14,r8,r10
+ vmov d15,r9,r11
+ ldr ip,[sp,#64]
+ ldr r0,[sp,#68]
+ ldmia r0,{r0-r3}
+ blx ip
+ ldr ip,[sp,#72]
+ stmia ip,{r0-r3}
+ mov r0,#0
+ ldr r1,[sp,#76]
+ cmp sp,r1
+ bne 1f
+ tst sp,#7
+ bne 1f
+ cmp r4,#44
+ bne 1f
+ cmp r5,#55
+ bne 1f
+ cmp r6,#66
+ bne 1f
+ cmp r7,#77
+ bne 1f
+ cmp r8,#88
+ bne 1f
+ cmp r9,#99
+ bne 1f
+ cmp r10,#110
+ bne 1f
+ cmp r11,#121
+ bne 1f
+ vmov r1,r2,d8
+ cmp r1,r4
+ bne 1f
+ cmp r2,r5
+ bne 1f
+ vmov r1,r2,d9
+ cmp r1,r6
+ bne 1f
+ cmp r2,r7
+ bne 1f
+ vmov r1,r2,d10
+ cmp r1,r8
+ bne 1f
+ cmp r2,r9
+ bne 1f
+ vmov r1,r2,d11
+ cmp r1,r10
+ bne 1f
+ cmp r2,r11
+ bne 1f
+ vmov r1,r2,d12
+ cmp r1,r4
+ bne 1f
+ cmp r2,r6
+ bne 1f
+ vmov r1,r2,d13
+ cmp r1,r5
+ bne 1f
+ cmp r2,r7
+ bne 1f
+ vmov r1,r2,d14
+ cmp r1,r8
+ bne 1f
+ cmp r2,r10
+ bne 1f
+ vmov r1,r2,d15
+ cmp r1,r9
+ bne 1f
+ cmp r2,r11
+ bne 1f
+ mov r0,#1
+1:
+ vpop {d8-d15}
+ add sp,sp,#20
+ pop {r4-r11,pc}
+.size ss_div_probe,.-ss_div_probe

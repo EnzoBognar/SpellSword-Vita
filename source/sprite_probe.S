@@ -1,0 +1,113 @@
+.syntax unified
+.arm
+.text
+ .global sprite_dict
+.type sprite_dict,%function
+sprite_dict:
+ push {r0-r3,r12,lr}
+ vpush {d0-d7}
+ sub sp,sp,#8
+ str lr,[sp]
+ mov r3,r3
+ str r3,[sp,#4]
+ mov r3,r2
+ mov r2,r0
+ mov r1,#0
+ mov r0,#0
+ bl sprite_log
+ add sp,sp,#8
+ vpop {d0-d7}
+ pop {r0-r3,r12,lr}
+ push {r4-r11,lr}
+ ldr ip,=sprite_resume_dict
+ ldr pc,[ip]
+ .global sprite_filetex
+.type sprite_filetex,%function
+sprite_filetex:
+ push {r0-r3,r12,lr}
+ vpush {d0-d7}
+ sub sp,sp,#8
+ str lr,[sp]
+ mov r3,r3
+ str r3,[sp,#4]
+ mov r3,r2
+ mov r2,r0
+ mov r1,#1
+ mov r0,#0
+ bl sprite_log
+ add sp,sp,#8
+ vpop {d0-d7}
+ pop {r0-r3,r12,lr}
+ push {r4-r11,lr}
+ ldr ip,=sprite_resume_filetex
+ ldr pc,[ip]
+ .global sprite_file
+.type sprite_file,%function
+sprite_file:
+ push {r0-r3,r12,lr}
+ vpush {d0-d7}
+ sub sp,sp,#8
+ str lr,[sp]
+ mov r3,r3
+ str r3,[sp,#4]
+ mov r3,r2
+ mov r2,r0
+ mov r1,#2
+ mov r0,#0
+ bl sprite_log
+ add sp,sp,#8
+ vpop {d0-d7}
+ pop {r0-r3,r12,lr}
+ push {r4-r11,lr}
+ ldr ip,=sprite_resume_file
+ ldr pc,[ip]
+ .global sprite_add
+.type sprite_add,%function
+sprite_add:
+ push {r0-r3,r12,lr}
+ vpush {d0-d7}
+ sub sp,sp,#8
+ str lr,[sp]
+ mov r3,r3
+ str r3,[sp,#4]
+ mov r3,r2
+ mov r2,r0
+ mov r1,#3
+ mov r0,#0
+ bl sprite_log
+ add sp,sp,#8
+ vpop {d0-d7}
+ pop {r0-r3,r12,lr}
+ push {r4-r7,r11,lr}
+ ldr ip,=sprite_resume_add
+ ldr pc,[ip]
+ .global sprite_find
+.type sprite_find,%function
+sprite_find:
+ push {r0-r3,r12,lr}
+ vpush {d0-d7}
+ sub sp,sp,#8
+ str lr,[sp]
+ mov r3,r3
+ str r3,[sp,#4]
+ mov r3,r2
+ mov r2,r0
+ mov r1,#4
+ mov r0,#0
+ bl sprite_log
+ add sp,sp,#8
+ vpop {d0-d7}
+ pop {r0-r3,r12,lr}
+ push {r4-r8,r11,lr}
+ ldr ip,=sprite_resume_find
+ ldr pc,[ip]
+ .global sprite_find_end
+.type sprite_find_end,%function
+sprite_find_end:
+ push {r0-r3,lr}
+ vpush {d0-d7}
+ bl sprite_return_log
+ vpop {d0-d7}
+ pop {r0-r3,lr}
+ pop {r4-r8,r11,pc}
+.ltorg
